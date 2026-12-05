@@ -1,12 +1,59 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Gravitational Wave Signal Comparison · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Hear a Black Hole Merger · Chirp Room · CoolCode</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/chirproom/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="lead">{{DESCRIPTION}}</p><p>Two instruments thousands of kilometres apart recorded the final moments of a black-hole merger. Try the published timing correction, then check whether the waveforms agree more during the merger than in an earlier slice of the same recordings.</p><p class="meta" id="meta"></p>
-<p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
-<div class="controls"><label>Shift Livingston later by <output id="shiftLabel">0 ms</output><input id="shift" type="range" min="-12" max="12" value="0" step=".25"></label><label><span>Reverse Livingston polarity</span><input type="checkbox" id="invert"></label><label>Time window<select id="zoom"></select></label><button id="align" type="button">Apply published alignment</button></div>
-<section><h2>Two detectors, one signal</h2><p class="legend"><span>Hanford, Washington</span><span>Livingston, Louisiana</span></p><canvas id="plot" role="img" aria-label="Time series of filtered Hanford and shifted Livingston strain around GW150914"></canvas><p class="note" id="caption"></p><p id="result" class="finding" aria-live="polite"></p><div class="table" id="scorecard"></div><p>A score near +1 means the traces tend to rise and fall together. Near 0 means little linear agreement, and near −1 means opposite motion. The earlier window is one comparison sample. A detection claim requires a separate noise analysis.</p><p>Hear the one-second extract at its recorded speed. Use headphones to compare Hanford on the left and adjusted Livingston on the right. Each channel uses the same playback gain.</p><button id="listen" type="button">Play both detectors</button> <button id="stop" type="button" disabled>Stop</button><span id="audioStatus" role="status"></span></section>
-<section><h2>Reading the traces</h2><p>Livingston received the wave about seven milliseconds before Hanford. Moving Livingston later and reversing its sign accounts approximately for travel time and the detectors’ different orientations. Noise remains different at each site. The visual overlap and the correlation score respond to your choices.</p><p>Each 32-second strain record is whitened using its own noise spectrum and band-pass filtered from 35 to 350 Hz. Values are in units of that detector’s filtered off-event noise. Time zero is a display reference at GPS 1126259462.4.</p><p>The LIGO Scientific Collaboration, Virgo Collaboration and KAGRA provide the original strain through GWOSC. Chirp Room filters and crops the recordings for this comparison. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data licence</a> · <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 release DOI</a> · <a href="https://gwosc.org/acknowledgement/">GWOSC acknowledgements</a>.</p><p class="sources"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/" id="event">GWOSC event version 3 ↗</a><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" id="account">LIGO discovery account ↗</a><a href="https://gwosc.org/" id="hraw">Hanford strain ↗</a><a href="https://gwosc.org/" id="lraw">Livingston strain ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=chirproom" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<main id="main">
+<div class="intro"><h1>{{TITLE}}</h1><p class="lead">{{DESCRIPTION}}</p></div>
+<p class="meta" id="meta"></p>
+<p id="loading" role="status">Loading the two LIGO recordings…</p>
+<noscript>Enable JavaScript to listen. The source links below identify the original recordings.</noscript>
+<div id="explorer" hidden>
+<nav aria-label="Try an experiment" id="presets">
+<button data-preset="merger">Hear the chirp</button>
+<button data-preset="earlier">Compare an earlier moment</button>
+<button data-preset="second">Hear the full second</button>
+<button data-preset="match">Match the waves</button>
+</nav>
+<section class="studio" aria-labelledby="title">
+<div class="story"><h2 id="title"></h2><p id="prompt"></p><button type="button" id="jump" hidden>Adjust the timing ↓</button></div>
+<div class="transport">
+<button id="listen" type="button">▶︎ Play</button><button id="stop" type="button" disabled>Stop</button>
+<label>Listen to<select id="channel"></select></label>
+<label>Speed<select id="speed"></select></label>
+<label>Repeat<select id="repeats"></select></label>
+<label>Time window<select id="zoom"></select></label>
+</div>
+<p id="audioHint" class="note"></p><span id="audioStatus" role="status"></span>
+<figure>
+<div class="plot-heading"><strong>Pitch over time</strong><span class="scale">Weaker <i></i> Stronger</span></div>
+<div class="graph"><canvas id="plot" role="img" aria-describedby="caption"></canvas><span id="cursor" hidden></span></div>
+<p class="legend"><span>Hanford, Washington</span><span>Livingston, Louisiana</span></p><figcaption id="caption"></figcaption>
+<label class="probe">Inspect a moment<input id="inspect" type="range" min="0" max="1" value="0" aria-label="Inspect a moment on the pitch map"></label>
+<output id="reading" for="inspect"></output>
+<div class="moments" id="moments"><strong>Follow the rise</strong><button data-ms="-40">−40 ms</button><button data-ms="12">+12 ms</button><button data-ms="34">+34 ms</button></div>
+</figure>
+<div class="share"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/">Original GW150914 records ↗</a><a id="permalink" href="#merger">Link to these settings</a><button id="copy" type="button">Copy link</button><span role="status" id="copied"></span></div>
+</section>
+<section class="tune" aria-labelledby="tune-title">
+<h2 id="tune-title" tabindex="-1">Can you line up the waves?</h2>
+<p>Livingston picked up the signal first. Try moving its orange line a few milliseconds later. Flip it upside down to account for the instruments facing different ways. Watch the merger score as you slide.</p>
+<div class="controls">
+<label>Move Livingston <output id="shiftLabel">7 ms</output><input id="shift" type="range" min="-12" max="12" value="7" step=".25"></label>
+<label class="flip"><input type="checkbox" id="invert" checked> Flip Livingston</label>
+<button id="reset" type="button">Remove adjustments</button><button id="align" type="button">Use published alignment</button><button id="return" type="button">Hear my settings ↑</button>
+</div>
+<div id="meters"></div><p id="result" aria-live="polite"></p>
+<p class="note">The scores always compare the same two 170 ms slices. Choose “Merger score” in the time menu to see the exact scoring interval. “Hear the chirp” extends later to catch the end of the chirp. +1 means the lines rise and fall together, 0 means little linear agreement and −1 means opposite motion. Both scores use both detectors, even when you listen to just one.</p>
+<details><summary>Compare all settings and see the exact times</summary><div class="table" id="scorecard"></div>
+<p>These are Pearson correlations. Trying many shifts on a noisy recording can improve a score by chance. This exercise alone cannot measure travel time reliably or establish a detection.</p></details>
+</section>
+</div>
+<section><h2>Where does the sound come from?</h2>
+<p>On September 14, 2015, LIGO recorded a passing gravitational wave from two merging black holes. The instruments measured tiny changes in length. Playing those measurements through a speaker turns their oscillations into sound. The faster the holes orbited each other, the higher the pitch became.</p><p>Livingston received the wave about seven milliseconds before Hanford. Moving Livingston later and reversing its sign accounts approximately for travel time and the detectors’ different orientations. Noise remains different at each site. The visual overlap and the correlation score respond to your choices.</p><p>Each 32-second strain record is whitened using its own noise spectrum and band-pass filtered from 35 to 350 Hz. Values are in units of that detector’s filtered off-event noise. Time zero is a display reference at GPS 1126259462.4.</p><details><summary>How the pitch map and playback work</summary>
+<p>Each column estimates the strength of frequencies from 35 to 350 Hz in a roughly 48 ms Hann window centred on that moment. During playback the moving line follows the audio. The selected reading stays fixed until you inspect another moment. The window includes surrounding samples, even outside the selected clip. Neighbouring 5 Hz bands overlap. The strongest band can come from noise. Dark grey gaps at the recording edges lack a complete window.</p>
+<p>The colour scale stays fixed from zero to a sinusoidal amplitude of three normalized units or more. The lines show each detector’s filtered strain in its own noise units. With both detectors selected, the map uses their average after your adjustments. Separate ears sends Hanford left and Livingston right.</p>
+<p>At 1×, a 100 Hz oscillation plays at 100 Hz. Faster playback raises pitch and slower playback lowers it. Each repeat has a short fade and a silent gap between plays. All settings use the same gain. Audio plays locally. Your link stores playback and alignment settings and never starts audio on its own.</p>
+</details><p>The LIGO Scientific Collaboration, Virgo Collaboration and KAGRA provide the original strain through GWOSC. Chirp Room filters and crops the recordings for this comparison. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data licence</a> · <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 release DOI</a> · <a href="https://gwosc.org/acknowledgement/">GWOSC acknowledgements</a>.</p><p class="sources"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/" id="event">GWOSC event version 3 ↗</a><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" id="account">LIGO discovery account ↗</a><a href="https://gwosc.org/" id="hraw">Hanford strain ↗</a><a href="https://gwosc.org/" id="lraw">Livingston strain ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=chirproom" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

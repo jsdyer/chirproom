@@ -1,12 +1,15 @@
 {
   "id": "chirproom",
   "title": "Chirp Room",
-  "description": "Can two distant detectors pick out the same black-hole merger? Align the traces and compare their agreement with an earlier recording window.",
+  "description": "Hear two black holes merge in a LIGO recording. Follow the rising pitch, listen to each detector and try lining up their waves.",
   "category": "field-kit",
   "tags": [
     "LIGO",
     "gravitational waves",
-    "audio"
+    "audio",
+    "black holes",
+    "spectrogram",
+    "GW150914"
   ],
   "icon": "activity",
   "url": "/chirproom/",
