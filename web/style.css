@@ -1,10 +1,12 @@
 :root{color-scheme:light;--ink:#152e31;--muted:#48605f;--paper:#f7f6f0;--panel:#fffefa;--accent:#583450;--line:#bfcdca;--warm:#b35327;font:16px/1.55 'Atkinson Hyperlegible Next',system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}header,main,footer{width:min(1110px,calc(100% - 2.6rem));margin:auto}header{padding:1.1rem 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}a{color:var(--accent);text-underline-offset:.18em}h1,h2,h3{line-height:1.15}h1{font:normal clamp(3.1rem,8vw,6rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:.65em 0 .15em}h2{font:normal clamp(1.7rem,4vw,2.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.25em 0 .55em}.lead{font-size:1.21rem;max-width:58ch}.meta,.sub,footer{color:var(--muted);font-size:.94rem}.meta{margin:0 0 2rem}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:1rem;background:#e8efeb;border-block:1px solid var(--line);padding:1rem}.controls label{display:grid;gap:.2rem;font-weight:650}.controls input,.controls select,button{font:inherit;max-width:100%;background:var(--panel);color:var(--ink);border:1px solid #899b97;border-radius:.27rem;padding:.45rem .65rem}select,button{cursor:pointer}label:has(input[type=range]){min-width:min(100%,14rem)}input[type=range]{accent-color:var(--accent)}:focus-visible{outline:3px solid #995434;outline-offset:3px}section{padding:1.6rem 0;border-bottom:1px solid var(--line)}.finding{font:normal clamp(1.38rem,3.3vw,2.2rem)/1.2 Georgia,serif;margin:.65rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.5rem}figure{margin:0}figcaption,.note{color:var(--muted);margin:.5rem 0}.table{max-width:100%;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:.42rem .65rem;border-bottom:1px solid #d4dcd9}th{line-height:1.25}td:first-child,th:first-child{padding-left:0}canvas{display:block;width:100%;height:240px;background:var(--panel);border-bottom:1px solid var(--line)}img.scene{display:block;width:100%;height:auto}details{margin:1rem 0}summary{font-weight:650;cursor:pointer}footer{padding:1.5rem 0 3rem}.skip{position:absolute;left:-10000px}.skip:focus{left:1rem}.legend{display:flex;gap:1.5rem;flex-wrap:wrap}.legend span::before{content:'';display:inline-block;width:1.3rem;height:.3rem;vertical-align:middle;margin-right:.4rem;background:var(--accent)}.legend span+span::before{background:var(--warm)}.sources a{margin-right:1.3rem}button:disabled{opacity:.55}
 
-.intro{display:flex;align-items:center;gap:clamp(1rem,5vw,4rem);margin:2rem 0 .8rem}
-.intro h1{margin:0;white-space:nowrap;font-size:clamp(3rem,6vw,5rem)}
-.intro .lead{margin:0;max-width:51ch}
-.meta{margin-bottom:1.2rem}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,34%);align-items:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(1.7rem,4vw,3rem)}
+.intro h1{margin:0;font-size:clamp(3rem,6vw,5rem)}
+.intro .lead{margin:.65rem 0 1rem;max-width:51ch;text-wrap:pretty}
+.intro-art{display:block;width:100%;height:auto;border-radius:.7rem;background:#0a1821}
+.commitments,.intro .meta{color:var(--muted);font-size:.875rem;margin:0;line-height:1.5}
+.intro .meta:not(:empty){margin-top:.35rem}
 #presets,.transport,.share,.plot-heading,.moments:not([hidden]){display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 #presets button{flex:1 1 12rem;font-weight:600}
 #presets [aria-pressed=true],#listen,.moments button[aria-pressed=true]{background:#16484a;color:white;border-color:#16484a}
@@ -43,8 +45,9 @@ button:hover:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
 #result{font-weight:650}
 section>p,details p{max-width:82ch}
 @media(max-width:760px){
- .intro{display:grid;gap:.7rem;margin-top:1.2rem}
+ .intro{grid-template-columns:minmax(0,1fr);justify-items:start;gap:1rem;padding-block:1.4rem}
  .intro .lead{font-size:1rem}
+ .intro-art{max-width:28rem;aspect-ratio:3/1;height:auto;object-fit:cover}
  #presets{display:grid;grid-template-columns:1fr 1fr}
  #presets button{height:100%;font-size:.9rem;line-height:1.25}
  .transport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}

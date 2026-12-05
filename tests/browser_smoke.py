@@ -30,6 +30,10 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator('#loading').wait_for(state='hidden')
+                assert page.locator('.intro-copy h1').inner_text() == 'Chirp Room'
+                assert page.locator('[data-coolcode-commitments] a').is_visible()
+                assert 'Retrieved' in page.locator('[data-coolcode-data-date]').inner_text()
+                assert page.locator('.intro-art').evaluate('image => image.complete && image.naturalWidth > 0')
                 assert page.locator('#scorecard tbody tr').count() == 3
                 assert '+0.589' in page.inner_text('#result')
                 assert page.locator('#permalink').get_attribute('href') == '#merger'
