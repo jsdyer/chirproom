@@ -1,7 +1,7 @@
 import {el,fmt,options,source,table,start} from './ui.mjs';
 import {windowScore} from './model.mjs';
 import {windows,channels,presets,speeds,readState,writeState,interval,signals,spectrum,bands,audioSamples} from './explore.mjs';
-import {plot,marker,fraction} from './plot.mjs';
+import {plot,marker,fraction} from './plot.mjs?v=2';
 
 start(data=>{
   const [han,liv]=data.traces,rate=data.rate;
@@ -96,7 +96,9 @@ start(data=>{
     el('stop').disabled=true;el('audioStatus').textContent='';
     if(columns)inspect();
   }
+  document.addEventListener('play-second-event',stop);
   el('listen').onclick=async()=>{
+    document.dispatchEvent(new Event('play-first-event'));
     stop();
     const token=ticket;
     try{
@@ -145,7 +147,7 @@ start(data=>{
   slider.oninput=()=>{stop();inspect();};
   canvas.onclick=e=>{stop();slider.value=Math.round(fraction(canvas,e.clientX)*slider.max);inspect();};
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#main')return;
+    if(location.hash==='#main'||location.hash==='#three-sites'){stop();return;}
     Object.assign(state,readState(location.hash));update(false,true);
   });
   el('copy').onclick=async()=>{
@@ -154,4 +156,5 @@ start(data=>{
   };
   el('explorer').hidden=false;
   update(false,true);new ResizeObserver(redraw).observe(canvas);
+  if(location.hash==="#three-sites")el("three-sites").scrollIntoView();
 });

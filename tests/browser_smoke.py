@@ -79,6 +79,28 @@ def main():
                         page.locator(f'[data-preset={key}]').click()
                         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.goto(page.url.split("#")[0]+"#three-sites")
+                page.reload()
+                page.locator('#three-lab').wait_for()
+                assert page.locator('#three-readings tbody tr').count()==3
+                page.locator('#three-inspect').press('ArrowLeft')
+                moment=page.locator('#three-time').inner_text()
+                page.locator('#site').select_option('V1')
+                assert page.locator('#three-time').inner_text()==moment
+                assert 'Virgo' in page.locator('#three-name').inner_text()
+                page.locator('#three-play').click()
+                page.wait_for_function("document.querySelector('#three-status').textContent.includes('Playback complete')")
+                page.locator('#three-window').select_option('second')
+                page.locator('#three-speed').select_option('0.5')
+                page.locator('#three-play').click()
+                page.locator('#site').select_option('H1')
+                assert page.locator('#three-stop').is_disabled()
+                page.locator('#three-window').select_option('earlier')
+                page.locator('#sky-fit').select_option('full')
+                assert page.locator('#three-area').inner_text()=='60 square degrees'
+                assert page.locator('#two-area').inner_text()=='700 square degrees'
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator('#three-sites').screenshot(path=str(screenshots/'three.png'))
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, source evidence and mobile layout")

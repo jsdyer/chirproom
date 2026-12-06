@@ -61,3 +61,15 @@ section>p,details p{max-width:82ch}
  .story p,.note,figcaption{font-size:.92rem}
 }
 #jump{margin-bottom:1rem}
+#three-sites{scroll-margin-top:1rem}
+#three-plot{height:336px;border:0;cursor:crosshair}
+#three-cursor{position:absolute;top:10px;bottom:40px;width:1px;box-shadow:0 0 0 1px #fff9;background:var(--ink);pointer-events:none}
+#three-play{background:var(--accent);color:white}
+#three-status{min-height:1.6em}
+#three-readings,.sky-areas{max-width:40rem}
+.sky-areas>div{height:1.2rem;background:#e1e8e5}
+.sky-areas i{display:block;width:100%;height:100%;background:#583450}
+#small-area{width:8.62%;background:#13766d}
+#sky-fit{max-width:100%;width:19rem}
+#sky-fit{display:block;font:inherit;padding:.45rem}
+@media(max-width:480px){#three-sites .transport label:has(#site),#three-sites .transport label:has(#three-window){grid-column:1/-1}}

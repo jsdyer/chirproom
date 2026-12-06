@@ -3,7 +3,7 @@
 Align the Hanford and Livingston gravitational-wave traces and listen to the final moment of GW150914. [Open Chirp Room](https://coolcode.ca/chirproom/).
 
 <!-- coolcode:guide -->
-Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors.
+Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -21,7 +21,13 @@ The masthead shows an AI-generated artist's impression of two black holes mergin
 
 The frequency map evaluates a Hann-windowed Fourier transform in roughly 48 ms windows centred about 2 ms apart. Bands from 35 to 350 Hz are sampled every 5 Hz. Amplitude uses twice the complex magnitude divided by the sum of the window weights. The colour scale saturates at 3 normalized units. Missing full windows remain grey. Closely spaced bins overlap, and the strongest band can come from noise. Pitch estimates include nearby samples outside the selected playback interval. They describe the processed recording and do not independently reconstruct the orbital history.
 
-**Copy link** saves the time window, shift, sign, channel, speed and repeat count in the URL fragment. The inspection cursor and playback position stay local. Edit presets and analysis settings in `web/explore.mjs`, update corresponding controls in `web/index.html` and rerun the tests below. This edition covers one event. None of these interactions contacts a detector service.
+**Copy link** saves the time window, shift, sign, channel, speed and repeat count in the URL fragment. The inspection cursor and playback position stay local. Edit presets and analysis settings in `web/explore.mjs`, update corresponding controls in `web/index.html` and rerun the tests below. Those settings belong to the 2015 experiment. The 2017 comparison has its own controls. None of these interactions contacts a detector service.
+
+## A second merger at three sites
+
+[Compare GW170814](https://coolcode.ca/chirproom/#three-sites). The source is [GWOSC GWTC-1 version 3](https://gwosc.org/eventapi/html/GWTC-1-confident/GW170814/v3/). The LIGO Scientific Collaboration, Virgo Collaboration and KAGRA supply the original recordings via GWOSC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We process the three 32-second recordings with the same filter and normalization as the 2015 pair. The one-second crop begins 750 ms before GPS 1186741861.5. The instrument times and signs are unchanged. The shared cursor compares local frequency peaks, which may come from noise. The two pairs of published 90% sky areas come from [Figure 3 of the LIGO summary](https://ligo.org/science-summaries/GW170814/).
+
+This historical comparison stays fixed. With the collector dependencies installed, run `python3 scripts/three_sites.py --check` to download the pinned originals and verify the result, or use `--folder PATH` for locally saved H-H1.gz, L-L1.gz and V-V1.gz. For an intentional source revision, verify all checksums, reference times, dates, credits and interpretations before regenerating without `--check`. Run the tests and offline build below. The existing monthly workflow checks the separate 2015 pair.
 
 ## Reproducing the edition
 

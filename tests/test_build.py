@@ -34,6 +34,17 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_three_detectors_use_the_same_clock_and_have_source_receipts(self):
+        data = json.loads((ROOT/"web/data/GW170814.json").read_text())
+        self.assertEqual(data["referenceGPS"],1186741861.5)
+        self.assertEqual([r["site"] for r in data["traces"]],["H1","L1","V1"])
+        for row in data["traces"]:
+            self.assertEqual(len(row["trace"]),data["rate"])
+            self.assertEqual(row["startOffset"],-.75)
+            self.assertIn("GW170814/v3/",row["source"])
+            self.assertRegex(row["sha256"],r"^[a-f0-9]{64}$")
+            self.assertGreater(max(row["trace"]),1)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

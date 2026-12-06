@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Hear a Black Hole Merger · Chirp Room · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Hear Two Black Hole Mergers · Chirp Room · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=2"></script><script type="module" src="./three-sites.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/chirproom/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
@@ -11,6 +11,7 @@
     <h1>{{TITLE}}</h1>
     <p class="lead">{{DESCRIPTION}}</p>
     <p class="commitments" data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+    <p><a href="#three-sites">Hear the 2017 merger at three observatories ↓</a></p>
     <p class="meta" id="meta" data-coolcode-data-date></p>
   </div>
   <img class="intro-art" src="./merger-illustration.webp" width="672" height="336" alt="">
@@ -58,9 +59,44 @@
 <p>These are Pearson correlations. Trying many shifts on a noisy recording can improve a score by chance. This exercise alone cannot measure travel time reliably or establish a detection.</p></details>
 </section>
 </div>
-<section><h2>Where does the sound come from?</h2>
+<section><h2>Where does the 2015 sound come from?</h2>
 <p>On September 14, 2015, LIGO recorded a passing gravitational wave from two merging black holes. The instruments measured tiny changes in length. Playing those measurements through a speaker turns their oscillations into sound. The faster the holes orbited each other, the higher the pitch became.</p><p>Livingston received the wave about seven milliseconds before Hanford. Moving Livingston later and reversing its sign accounts approximately for travel time and the detectors’ different orientations. Noise remains different at each site. The visual overlap and the correlation score respond to your choices.</p><p>Each 32-second strain record is whitened using its own noise spectrum and band-pass filtered from 35 to 350 Hz. Values are in units of that detector’s filtered off-event noise. Time zero is a display reference at GPS 1126259462.4.</p><details><summary>How the pitch map and playback work</summary>
 <p>Each column estimates the strength of frequencies from 35 to 350 Hz in a roughly 48 ms Hann window centred on that moment. During playback the moving line follows the audio. The selected reading stays fixed until you inspect another moment. The window includes surrounding samples, even outside the selected clip. Neighbouring 5 Hz bands overlap. The strongest band can come from noise. Dark grey gaps at the recording edges lack a complete window.</p>
 <p>The colour scale stays fixed from zero to a sinusoidal amplitude of three normalized units or more. The lines show each detector’s filtered strain in its own noise units. With both detectors selected, the map uses their average after your adjustments. Separate ears sends Hanford left and Livingston right.</p>
 <p>At 1×, a 100 Hz oscillation plays at 100 Hz. Faster playback raises pitch and slower playback lowers it. Each repeat has a short fade and a silent gap between plays. All settings use the same gain. Audio plays locally. Your link stores playback and alignment settings and never starts audio on its own.</p>
-</details><p>The LIGO Scientific Collaboration, Virgo Collaboration and KAGRA provide the original strain through GWOSC. Chirp Room filters and crops the recordings for this comparison. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data licence</a> · <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 release DOI</a> · <a href="https://gwosc.org/acknowledgement/">GWOSC acknowledgements</a>.</p><p class="sources"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/" id="event">GWOSC event version 3 ↗</a><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" id="account">LIGO discovery account ↗</a><a href="https://gwosc.org/" id="hraw">Hanford strain ↗</a><a href="https://gwosc.org/" id="lraw">Livingston strain ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=chirproom" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+</details><p>The LIGO Scientific Collaboration, Virgo Collaboration and KAGRA provide the original strain through GWOSC. Chirp Room filters and crops the recordings for this comparison. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data licence</a> · <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 release DOI</a> · <a href="https://gwosc.org/acknowledgement/">GWOSC acknowledgements</a>.</p><p class="sources"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/" id="event">GWOSC event version 3 ↗</a><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" id="account">LIGO discovery account ↗</a><a href="https://gwosc.org/" id="hraw">Hanford strain ↗</a><a href="https://gwosc.org/" id="lraw">Livingston strain ↗</a></p></section><section class="studio" id="three-sites" aria-labelledby="three-heading">
+<p class="meta">14 August 2017 · GW170814 · Three observatories</p>
+<h2 id="three-heading">What did the third detector add?</h2>
+<p>Nearly two years after the first discovery, a signal from another black hole merger reached Earth. This time Virgo in Italy joined the two US detectors. Listen to Livingston first, then switch to Virgo at the same moment. Can you still pick out the rising pitch?</p>
+<p id="three-loading" role="status">Loading the three recordings…</p>
+<div id="three-lab" hidden>
+<div class="transport">
+<label>Detector<select id="site"><option value="L1">Livingston, Louisiana</option><option value="H1">Hanford, Washington</option><option value="V1">Virgo, Italy</option></select></label>
+<label>Time window<select id="three-window"><option value="merger">Near the merger</option><option value="earlier">Earlier noise</option><option value="second">Full second</option></select></label>
+<label>Speed<select id="three-speed"><option value="0.5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></label>
+<button id="three-play">▶ Play three times</button><button id="three-stop" disabled>Stop</button>
+</div>
+<p id="three-status" role="status"></p>
+<div class="plot-heading"><strong id="three-name"></strong><span class="scale">Weaker <i></i> Stronger</span></div>
+<div class="graph"><canvas id="three-plot" role="img" aria-describedby="three-caption"></canvas><span id="three-cursor" hidden></span></div>
+<label class="probe">Compare the same moment<input id="three-inspect" type="range" min="0" max="1" value="0"></label>
+<p id="three-time"></p><div id="three-readings" class="table"></div>
+<p id="three-caption">The map and wave follow the selected detector. Switch sites to keep the same clock and scales. Each row shows the strongest frequency band near the cursor, which can come from noise. Try the earlier window to hear the background.</p>
+<p class="note">At 1× the pitch follows the original oscillations. Slowing playback lowers the pitch. Start at a low volume.</p>
+</div>
+<h3>Even a faint signal helped narrow the search</h3>
+<p>Each detector responds differently depending on where a wave comes from and how it stretches space. A direction that predicts a strong signal in Virgo fits poorly if Virgo sees only a faint one. Researchers combined that clue with timing and wave shape.</p>
+<label>Compare the team’s sky estimates<select id="sky-fit"><option value="rapid">First rapid estimate</option><option value="full">Full analysis</option></select></label>
+<div class="sky-areas" aria-live="polite"><p>Two LIGO detectors · <strong id="two-area">1,160 square degrees</strong></p><div><i></i></div>
+<p>Both LIGO detectors and Virgo · <strong id="three-area">100 square degrees</strong></p><div><i id="small-area"></i></div>
+<p id="area-result"></p></div>
+<p>Each bar shows the size of a region containing 90% of the estimated probability for the source’s direction. The bars compare area only. See the actual shapes in <a href="https://ligo.org/science-summaries/GW170814/">Figure 3 of the LIGO discovery summary</a>.</p>
+<details><summary>Original recordings, clocks and processing</summary>
+<p>These three channels use a common GPS reference of 1186741861.5 seconds. We keep the recorded timing and signs. The seven-millisecond adjustment in the 2015 experiment applies only to that earlier event.</p>
+<p>We use the same whitening, 35–350 Hz filtering and one-second crop as the 2015 example. Each detector’s wave height uses its own background noise as the unit. Playback gain stays fixed across these three sites. The sky areas come from the published analysis of the event. This listening exercise cannot locate the source on its own.</p>
+<p>Fixed GWTC-1 version 3 example checked 6 December 2026. Data from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA via GWOSC, processed by Chirp Room under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sources"><a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW170814/v3/">GW170814 record</a><a href="./data/GW170814.json" download>Processed samples and original checksums</a></p><p class="sources" id="three-sources"></p>
+</details>
+<p><a href="#main">Return to the 2015 chirp ↑</a></p>
+</section>
+</main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download the 2015 example (.json)</a> <a href="https://coolcode.ca/report/?tool=chirproom" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

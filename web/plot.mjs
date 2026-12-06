@@ -37,6 +37,7 @@ export function plot(canvas,range,columns,traces,peak){
   const y=v=>251-44*v/peak;
   for(const v of [-5,0,5]){text(v,left-8,y(v)+4);line(left,y(v),left+w,y(v));}
   for(const [trace,stroke] of [[traces.h,'#583450'],[traces.l,'#b35327']]){
+    if(!trace)continue;
     ctx.beginPath();ctx.strokeStyle=stroke;ctx.lineWidth=1.25;
     for(let i=range.first;i<range.last;i++){
       if(trace[i]==null)continue;

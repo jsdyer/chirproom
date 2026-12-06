@@ -1,7 +1,7 @@
 {
   "id": "chirproom",
   "title": "Chirp Room",
-  "description": "Hear two black holes merge in a LIGO recording. Follow the rising pitch, listen to each detector and try lining up their waves.",
+  "description": "Hear two black hole mergers. Match the waves from two LIGO sites in 2015, then listen to three observatories in 2017 and see how Virgo narrowed the search.",
   "category": "field-kit",
   "tags": [
     "LIGO",
@@ -9,7 +9,9 @@
     "audio",
     "black holes",
     "spectrogram",
-    "GW150914"
+    "GW150914",
+    "GW170814",
+    "Virgo"
   ],
   "icon": "activity",
   "url": "/chirproom/",
@@ -18,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "GWOSC supplies calibrated strain from the two LIGO detectors. Each displayed trace is filtered from its own 32-second record.",
+    "detail": "GWOSC supplies calibrated strain from LIGO and Virgo. The monthly check covers the 2015 pair. The separate 2017 comparison uses three fixed recordings.",
     "cadence": "Monthly",
     "probes": [
       {
