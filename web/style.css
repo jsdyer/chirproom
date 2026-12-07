@@ -73,3 +73,21 @@ section>p,details p{max-width:82ch}
 #sky-fit{max-width:100%;width:19rem}
 #sky-fit{display:block;font:inherit;padding:.45rem}
 @media(max-width:480px){#three-sites .transport label:has(#site),#three-sites .transport label:has(#three-window){grid-column:1/-1}}
+
+#canada{scroll-margin-top:1rem}
+.model-choices,.comparison .ticks{display:flex;gap:.5rem;flex-wrap:wrap}
+.model-choices button{flex:1 1 12rem;min-height:44px}
+.model-choices [aria-pressed=true]{background:#16484a;color:white;border-color:#16484a}
+.comparison{margin:1rem 0;padding:1rem;background:var(--panel);border:1px solid var(--line)}
+.comparison figcaption{white-space:pre-wrap;font-weight:700}
+.wave-box{position:relative;margin-left:1.75rem}
+.wave-box svg{display:block;width:100%;height:clamp(155px,27vw,300px)}
+.wave-box span{position:absolute;right:101%;transform:translateY(-50%);font-size:.85rem}
+.wave-box span:nth-of-type(1){top:16.667%}
+.wave-box span:nth-of-type(2){top:50%}
+.wave-box span:nth-of-type(3){top:83.333%}
+.wave-box path{vector-effect:non-scaling-stroke}
+.wave-box path[id]{fill:none;stroke-width:2;stroke:#00655f}
+.wave-box #waveform{stroke:#ab400a;stroke-dasharray:6 3;stroke-width:2.4}
+.wave-box #residual{stroke:#663779}
+.comparison .ticks{margin-left:1.75rem;justify-content:space-between;font-size:.85rem}

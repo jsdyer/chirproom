@@ -147,8 +147,9 @@ start(data=>{
   slider.oninput=()=>{stop();inspect();};
   canvas.onclick=e=>{stop();slider.value=Math.round(fraction(canvas,e.clientX)*slider.max);inspect();};
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#main'||location.hash==='#three-sites'){stop();return;}
+    if(location.hash==='#canada'||location.hash==='#main'||location.hash==='#three-sites'){stop();return;}
     Object.assign(state,readState(location.hash));update(false,true);
+    if(location.hash==="#merger")el("presets").scrollIntoView();
   });
   el('copy').onclick=async()=>{
     try{await navigator.clipboard.writeText(el('permalink').href);el('copied').textContent='Link copied';}
@@ -156,5 +157,5 @@ start(data=>{
   };
   el('explorer').hidden=false;
   update(false,true);new ResizeObserver(redraw).observe(canvas);
-  if(location.hash==="#three-sites")el("three-sites").scrollIntoView();
+  if(["#three-sites","#canada"].includes(location.hash))el(location.hash.slice(1)).scrollIntoView();
 });

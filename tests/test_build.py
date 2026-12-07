@@ -45,6 +45,18 @@ class BuildTests(unittest.TestCase):
             self.assertRegex(row["sha256"],r"^[a-f0-9]{64}$")
             self.assertGreater(max(row["trace"]),1)
 
+    def test_published_figure_preserves_separate_sample_times_and_scale(self):
+        data = json.loads((ROOT/'web/data/figure-one.json').read_text())
+        self.assertEqual(set(data), {'observed','waveform','residual'})
+        self.assertNotEqual(data['observed']['start'],data['waveform']['start'])
+        for key, row in data.items():
+            self.assertTrue(row['source'].endswith('fig1-'+key+'-H.txt'))
+            self.assertRegex(row['sha256'],r'^[a-f0-9]{64}$')
+            self.assertEqual(row['rate'],4096)
+            self.assertAlmostEqual(row['start']+len(row['samples'])/4096,.46,places=3)
+        self.assertLess(max(map(abs,data['residual']['samples'])),.55)
+        self.assertGreater(max(map(abs,data['observed']['samples'])),1)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

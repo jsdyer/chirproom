@@ -3,8 +3,12 @@
 Align the Hanford and Livingston gravitational-wave traces and listen to the final moment of GW150914. [Open Chirp Room](https://coolcode.ca/chirproom/).
 
 <!-- coolcode:guide -->
-Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area.
+Open [Canada’s part in the discovery](https://coolcode.ca/chirproom/#canada) to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area.
 <!-- /coolcode:guide -->
+
+## Toronto and the discovery figure
+
+The Canadian example links the University of Toronto account and the collaboration’s follow-up paper. Its three fixed curves come directly from the GWOSC discovery figure. Run `python3 scripts/figure_one.py` to reproduce the checked-in samples. Review the source hashes before accepting updates. The monthly detector job leaves this historical figure alone.
 
 ## Data and interpretation
 

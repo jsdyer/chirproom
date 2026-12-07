@@ -1,7 +1,7 @@
 {
   "id": "chirproom",
   "title": "Chirp Room",
-  "description": "Hear two black hole mergers. Match the waves from two LIGO sites in 2015, then listen to three observatories in 2017 and see how Virgo narrowed the search.",
+  "description": "Hear two black hole mergers. Compare a LIGO recording with a simulation and see how researchers in Toronto helped scientists recognize the signal.",
   "category": "field-kit",
   "tags": [
     "LIGO",
@@ -11,7 +11,10 @@
     "spectrogram",
     "GW150914",
     "GW170814",
-    "Virgo"
+    "Virgo",
+    "Canada",
+    "University of Toronto",
+    "numerical relativity"
   ],
   "icon": "activity",
   "url": "/chirproom/",

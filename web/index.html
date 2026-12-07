@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Hear Two Black Hole Mergers · Chirp Room · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=2"></script><script type="module" src="./three-sites.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=3"></script><script type="module" src="./three-sites.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/chirproom/">
+<script type="module" src="./canada.mjs"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
 <main id="main">
@@ -11,6 +12,7 @@
     <h1>{{TITLE}}</h1>
     <p class="lead">{{DESCRIPTION}}</p>
     <p class="commitments" data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+    <p><strong><a href="#canada">Canada’s part in the discovery · Try subtracting a simulated merger ↓</a></strong></p>
     <p><a href="#three-sites">Hear the 2017 merger at three observatories ↓</a></p>
     <p class="meta" id="meta" data-coolcode-data-date></p>
   </div>
@@ -59,6 +61,35 @@
 <p>These are Pearson correlations. Trying many shifts on a noisy recording can improve a score by chance. This exercise alone cannot measure travel time reliably or establish a detection.</p></details>
 </section>
 </div>
+<section id="canada" aria-labelledby="model-title">
+<p class="meta">Canadian Institute for Theoretical Astrophysics · University of Toronto</p>
+<h2 id="model-title">How did scientists know what to listen for?</h2>
+<p>Imagine trying to recognize a song you’ve never heard. In Toronto, Harald Pfeiffer and colleagues helped solve that problem for black holes. Working with an international team, they used computers to predict the waves different collisions would produce. Those patterns gave scientists something to look for in detector noise.</p>
+<p>The two US LIGO sites recorded the 2015 event. Here you can compare the Hanford measurement with one simulation published alongside the discovery. Watch the large, closely spaced peaks near 420 milliseconds. What remains if you take the model away?</p>
+<div id="model-controls" hidden>
+<div class="model-choices" role="group" aria-label="Compare Hanford with the model">
+<button data-trace="observed">1 · Recording</button><button data-trace="both">2 · Add model</button><button data-trace="residual">3 · Subtract model</button>
+</div>
+<figure class="comparison">
+<figcaption id="model-key"></figcaption>
+<div class="wave-box">
+<svg viewBox="0 0 840 300" preserveAspectRatio="none" role="img" aria-label="Hanford strain over 210 milliseconds" aria-describedby="model-result">
+<path d="M0 50H840 M0 150H840 M0 250H840" stroke="#c4cfcb" fill="none"/>
+<path id="observed"/><path id="waveform"/><path id="residual"/>
+</svg><span aria-hidden="true">+1</span><span aria-hidden="true">0</span><span aria-hidden="true">−1</span>
+</div>
+<div class="ticks"><span>250 ms</span><span>320</span><span>390</span><span>460 ms</span></div>
+<small>Time in the published figure · Strain in units of 10⁻²¹ · Same scale in every view</small>
+</figure>
+<p id="model-result" role="status"></p>
+</div>
+<p>Much of the rising pattern disappears after subtraction. The remaining wiggles include noise and can include some signal. The researchers compared many possible collisions. This one example cannot establish a detection by itself.</p>
+<details><summary>Where did the curves come from?</summary>
+<p>The <a href="https://gwosc.org/s/events/GW150914/GW150914.html">Gravitational Wave Open Science Center</a> publishes all three curves from Figure 1, including the remainder after subtraction. They use the paper’s filtering and clock. The listening exercise above processes the public detector data separately. The graph keeps every fourth published sample at its own time, rounded to five decimal places in the displayed strain units.</p>
+<p><a href="https://www.utoronto.ca/news/making-waves-how-uoft-made-discovery-gravitational-waves-possible">Toronto’s role in modelling</a> · <a href="https://dcc.ligo.org/public/0127/P1600198/011/paper.pdf">Follow-up simulations with Canadian co-authors</a>. The example curve illustrates the method. Its source credits the collaboration.</p>
+<p><a href="./data/figure-one.json">Download the plotted samples and original file links</a></p></details>
+<p><a href="#merger">Return to the listening experiment ↑</a></p>
+</section>
 <section><h2>Where does the 2015 sound come from?</h2>
 <p>On September 14, 2015, LIGO recorded a passing gravitational wave from two merging black holes. The instruments measured tiny changes in length. Playing those measurements through a speaker turns their oscillations into sound. The faster the holes orbited each other, the higher the pitch became.</p><p>Livingston received the wave about seven milliseconds before Hanford. Moving Livingston later and reversing its sign accounts approximately for travel time and the detectors’ different orientations. Noise remains different at each site. The visual overlap and the correlation score respond to your choices.</p><p>Each 32-second strain record is whitened using its own noise spectrum and band-pass filtered from 35 to 350 Hz. Values are in units of that detector’s filtered off-event noise. Time zero is a display reference at GPS 1126259462.4.</p><details><summary>How the pitch map and playback work</summary>
 <p>Each column estimates the strength of frequencies from 35 to 350 Hz in a roughly 48 ms Hann window centred on that moment. During playback the moving line follows the audio. The selected reading stays fixed until you inspect another moment. The window includes surrounding samples, even outside the selected clip. Neighbouring 5 Hz bands overlap. The strongest band can come from noise. Dark grey gaps at the recording edges lack a complete window.</p>

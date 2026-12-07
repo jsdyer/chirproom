@@ -34,6 +34,14 @@ def main():
                 assert page.locator('[data-coolcode-commitments] a').is_visible()
                 assert 'Retrieved' in page.locator('[data-coolcode-data-date]').inner_text()
                 assert page.locator('.intro-art').evaluate('image => image.complete && image.naturalWidth > 0')
+                page.locator('a[href="#canada"]').click()
+                for width in (320,1280):
+                    page.set_viewport_size(dict(width=width,height=900))
+                    for view, visible in [('observed',['observed']),('both',['observed','waveform']),('residual',['residual'])]:
+                        page.locator(f'[data-trace={view}]').click()
+                        assert [i for i in ('observed','waveform','residual') if page.locator('#'+i).is_visible()] == visible
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator('#canada a[href="#merger"]').click()
                 assert page.locator('#scorecard tbody tr').count() == 3
                 assert '+0.589' in page.inner_text('#result')
                 assert page.locator('#permalink').get_attribute('href') == '#merger'
