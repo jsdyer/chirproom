@@ -3,10 +3,20 @@
 Align the Hanford and Livingston gravitational-wave traces and listen to the final moment of GW150914. [Open Chirp Room](https://coolcode.ca/chirproom/).
 
 <!-- coolcode:guide -->
-Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area.
+Try the listening challenge at 2×. Compare A and B before choosing the clip with the merger. In the last pair, identify the measured signal among two chirps. Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area.
 <!-- /coolcode:guide -->
 
 [Canada’s part in the discovery](https://coolcode.ca/chirproom/#canada)
+
+## [Listening challenge](https://coolcode.ca/chirproom/#challenge)
+
+The first four pairs compare a 170 ms event window starting at −105 ms with a window of equal length from the same instrument earlier in its record. The earlier windows can include faint signal. The fifth compares the Hanford measurement and simulation published in Figure 1, using their first 860 displayed samples (about 210 ms) on their respective clocks. Both represent the same event. The recorded signal includes detector noise.
+
+The browser independently randomizes A/B, matches the input root-mean-square amplitude of each pair, applies one common gain for headroom, resamples at the selected speed and tapers the edges. Earlier records are filtered by the existing release scripts. The optional waveforms show the same normalized samples before the tapers. This is an ear-training exercise, not an independent detection. Answers and score stay in memory.
+
+### Expand or customize
+
+Edit the trials in `web/pairs.mjs`. Add a detector comparison such as `{event:'GW150914',site:'L1',comparison:-397}` before the model pair. The comparison is the start in milliseconds relative to the event reference. Choose a distinct earlier window entirely within the supplied second. The tests check both orderings, lengths and score locking. No new scheduled job or external service is required. Follow the test and publication steps below.
 
 ## Toronto and the discovery figure
 

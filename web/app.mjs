@@ -147,7 +147,7 @@ start(data=>{
   slider.oninput=()=>{stop();inspect();};
   canvas.onclick=e=>{stop();slider.value=Math.round(fraction(canvas,e.clientX)*slider.max);inspect();};
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#canada'||location.hash==='#main'||location.hash==='#three-sites'){stop();return;}
+    if(location.hash==='#challenge'||location.hash==='#canada'||location.hash==='#main'||location.hash==='#three-sites'){stop();return;}
     Object.assign(state,readState(location.hash));update(false,true);
     if(location.hash==="#merger")el("presets").scrollIntoView();
   });

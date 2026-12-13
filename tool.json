@@ -1,7 +1,7 @@
 {
   "id": "chirproom",
   "title": "Chirp Room",
-  "description": "Hear two black hole mergers. Compare a LIGO recording with a simulation and see how researchers in Toronto helped scientists recognize the signal.",
+  "description": "Hear two black hole mergers. Test your ear against real detector noise and a simulation, then explore Canada’s role in the discovery.",
   "category": "field-kit",
   "tags": [
     "LIGO",
@@ -14,7 +14,9 @@
     "Virgo",
     "Canada",
     "University of Toronto",
-    "numerical relativity"
+    "numerical relativity",
+    "listening challenge",
+    "chirp quiz"
   ],
   "icon": "activity",
   "url": "/chirproom/",

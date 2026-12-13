@@ -1,3 +1,4 @@
+import os
 """Exercise the built science explorer at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -34,7 +35,33 @@ def main():
                 assert page.locator('[data-coolcode-commitments] a').is_visible()
                 assert 'Retrieved' in page.locator('[data-coolcode-data-date]').inner_text()
                 assert page.locator('.intro-art').evaluate('image => image.complete && image.naturalWidth > 0')
-                page.locator('a[href="#canada"]').click()
+                page.click('#challenge-link')
+                page.wait_for_selector('#pair-question')
+                assert page.locator('#labs').is_hidden()
+                assert page.url.endswith('#challenge')
+                page.click('[data-clip="0"]')
+                page.wait_for_function("document.querySelector('#pair-status').textContent.includes('finished')")
+                page.select_option('#pair-speed','0.5')
+                page.click('[data-clip="1"]')
+                page.click('#pair-stop')
+                assert page.is_disabled('#pair-stop')
+                page.click('#pair-visual summary')
+                for width in (320,1280):
+                    page.set_viewport_size(dict(width=width,height=900))
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.locator('#challenge').screenshot(path=str(screenshots/f'listen-{width}.png'))
+                for _ in range(int(page.inner_text('#round').split()[3])):
+                    page.click('[data-answer="0"]')
+                    assert page.is_disabled('[data-answer="1"]')
+                    assert 'GW' in page.inner_text('#verdict')
+                    if 'Play again' == page.inner_text('#pair-next'):
+                        assert 'Final score' in page.inner_text('#verdict')
+                    page.click('#pair-next')
+                assert 'Round 1' in page.inner_text('#round')
+                assert '0 correct' in page.inner_text('#round')
+                page.click('#challenge a[href="#merger"]')
+                assert page.locator('#explorer').is_visible()
+                page.locator('.intro-copy a[href="#canada"]').click()
                 for width in (320,1280):
                     page.set_viewport_size(dict(width=width,height=900))
                     for view, visible in [('observed',['observed']),('both',['observed','waveform']),('residual',['residual'])]:
