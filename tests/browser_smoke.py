@@ -37,7 +37,7 @@ def main():
                 assert page.locator('.intro-art').evaluate('image => image.complete && image.naturalWidth > 0')
                 page.click('#challenge-link')
                 page.wait_for_selector('#pair-question')
-                assert page.locator('#labs').is_hidden()
+                page.locator('#labs').wait_for(state='hidden')
                 assert page.url.endswith('#challenge')
                 page.click('[data-clip="0"]')
                 page.wait_for_function("document.querySelector('#pair-status').textContent.includes('finished')")
@@ -60,7 +60,7 @@ def main():
                 assert 'Round 1' in page.inner_text('#round')
                 assert '0 correct' in page.inner_text('#round')
                 page.click('#challenge a[href="#merger"]')
-                assert page.locator('#explorer').is_visible()
+                page.locator('#explorer').wait_for(state='visible')
                 page.locator('.intro-copy a[href="#canada"]').click()
                 for width in (320,1280):
                     page.set_viewport_size(dict(width=width,height=900))
